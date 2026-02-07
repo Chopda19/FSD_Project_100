@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a LinkedIn Company Page | LinkedIn Marketing Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.5;
+            color: rgba(0, 0, 0, 0.9);
+            background: #fff;
+        }
+
+        /* Navigation */
+        nav {
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1128px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 52px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0a66c2;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: rgba(0, 0, 0, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-cta {
+            padding: 8px 20px;
+            background: #0a66c2;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(180deg, #f1f7ff 0%, #fff 100%);
+            padding: 80px 24px 60px;
+        }
+
+        .hero-container {
+            max-width: 1128px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 400;
+            line-height: 1.25;
+            color: rgba(0, 0, 0, 0.9);
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(0, 0, 0, 0.6);
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-link {
+            color: #0a66c2;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-primary {
+            background: #0a66c2;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .hero-image {
+            /* background: #e8f2ff; */
+            border-radius: 8px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Section: What is */
+        .section {
+            padding: 80px 24px;
+        }
+
+        .section-container {
+            max-width: 1128px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: 24px;
+            color: rgba(0, 0, 0, 0.9);
+        }
+
+        .section p {
+            font-size: 18px;
+            color: rgba(0, 0, 0, 0.6);
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        /* Types of Pages */
+        .page-types {
+            background: #f3f6f9;
+        }
+
+        .page-types h2 {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .type-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+        }
+
+        .type-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: rgba(0, 0, 0, 0.9);
+        }
+
+        .type-card p {
+            font-size: 16px;
+            color: rgba(0, 0, 0, 0.6);
+            line-height: 1.6;
+        }
+
+        .icon-placeholder {
+            width: 48px;
+            height: 48px;
+            background: #0a66c2;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Why Section */
+        .why-section {
+            background: #fff;
+        }
+
+        .why-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .stat-box {
+            background: #f3f6f9;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 48px;
+            font-weight: 600;
+            color: #0a66c2;
+            margin-bottom: 8px;
+        }
+
+        .stat-box p {
+            font-size: 16px;
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        .why-text h3 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: rgba(0, 0, 0, 0.9);
+        }
+
+        .why-text p {
+            font-size: 16px;
+            color: rgba(0, 0, 0, 0.6);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            background: #f3f6f9;
+        }
+
+        .steps-section h2 {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .step-card {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: #0a66c2;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: rgba(0, 0, 0, 0.9);
+        }
+
+        .step-card p {
+            font-size: 14px;
+            color: rgba(0, 0, 0, 0.6);
+            line-height: 1.5;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: #fff;
+        }
+
+        .tips-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .tab-button {
+            padding: 16px 24px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-button.active {
+            color: #0a66c2;
+            border-bottom-color: #0a66c2;
+        }
+
+        .tips-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .tip-item h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: rgba(0, 0, 0, 0.9);
+        }
+
+        .tip-item p {
+            font-size: 14px;
+            color: rgba(0, 0, 0, 0.6);
+            line-height: 1.6;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: #f3f6f9;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+        }
+
+        .faq-question {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: rgba(0, 0, 0, 0.9);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            font-size: 14px;
+            color: rgba(0, 0, 0, 0.6);
+            line-height: 1.6;
+        }
+
+        .faq-answer ul {
+            margin-left: 20px;
+            margin-top: 12px;
+        }
+
+        .faq-answer li {
+            margin-bottom: 8px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0a66c2 0%, #004182 100%);
+            padding: 80px 24px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .btn-white {
+            background: #fff;
+            color: #0a66c2;
+            padding: 12px 24px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            padding: 12px 24px;
+            border: 2px solid #fff;
+            border-radius: 24px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: rgba(255, 255, 255, 0.75);
+            padding: 60px 24px 24px;
+        }
+
+        .footer-container {
+            max-width: 1128px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer-bottom {
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-container,
+            .why-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .section h2,
+            .cta-section h2 {
+                font-size: 36px;
+            }
+
+            .types-grid,
+            .steps-grid,
+            .tips-content,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Un-Linkedin</a>
+            <ul class="nav-links">
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Resources</a></li>
+                <li><a href="#">Pricing</a></li>
+            </ul>
+            <a href="#" class="nav-cta">Create ad</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>LinkedIn Pages</h1>
+                <p>Make your business discoverable, build credibility, engage with prospects, and highlight your culture and jobs.</p>
+                <div class="hero-buttons">
+                    <a href="#create" class="btn-link">Learn how LinkedIn Pages work ↓</a>
+                    <a href="#" class="btn-primary">Create a free page</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div style="width: 300px; height: 350px; background: rgba(10, 102, 194, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #0a66c2; font-size: 14px;"><img src="1_JaWj33GNf6BBPRfidYJtlg.jpg" alt=""></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is Section -->
+    <section class="section">
+        <div class="section-container">
+            <h2>What is a LinkedIn Page?</h2>
+            <p>A Page is how members find your business on LinkedIn. You can create a Page for free, and there are different types of pages depending on your business' goals.</p>
+        </div>
+    </section>
+
+    <!-- Types of Pages -->
+    <section class="section page-types">
+        <div class="section-container">
+            <h2>Types of LinkedIn Pages to boost your business</h2>
+            <div class="types-grid">
+                <div class="type-card">
+                    <div class="icon-placeholder"></div>
+                    <h3>Company Pages ↓</h3>
+                    <p>Make your business discoverable on LinkedIn and build your presence. Post on this main Page to grow and interact with your followers, view audience analytics, and convert prospects with a call to action.</p>
+                </div>
+                <div class="type-card">
+                    <div class="icon-placeholder"></div>
+                    <h3>Showcase Pages</h3>
+                    <p>Extend your LinkedIn Page to spotlight individual brands, business units, or business initiatives. They're intended to develop a long-term relationship with a specific audience.</p>
+                </div>
+                <div class="type-card">
+                    <div class="icon-placeholder"></div>
+                    <h3>Product Pages</h3>
+                    <p>Showcase products to LinkedIn members. Categories include a variety of digital products like online courses and e-commerce platforms and administrative support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Section -->
+    <section class="section why-section" id="company">
+        <div class="section-container">
+            <h2>Why does your business need a Company Page?</h2>
+            <div class="why-content">
+                <div class="stat-box">
+                    <h3>2 billion</h3>
+                    <p>LinkedIn members interact with LinkedIn pages over 2 billion time per month</p>
+                </div>
+                <div class="why-text">
+                    <h3>Make your business discoverable on LinkedIn</h3>
+                    <p>Make it easy for clients to discover, learn about, and connect with your business. A LinkedIn Page builds credibility and helps people understand what you offer.</p>
+                    <h3>Get your business in front of more people</h3>
+                    <p>Grow your audience by sharing posts, updates, and content that show up in the LinkedIn feed — where millions of professionals already engage with businesses every day.</p>
+                    <h3>Reach and engage with potential clients</h3>
+                    <p>Engage directly with potential clients or prospects, join conversations, and stay top of mind with the people who matter most to your business.</p>
+                    <p style="font-size: 12px; margin-top: 24px;">*Source: LinkedIn data (July 2025)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="section steps-section" id="create">
+        <div class="section-container">
+            <h2>How to create your Company Page in 4 easy steps</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4>Click the "For Business" icon</h4>
+                    <p>Go to the upper-right corner of your LinkedIn homepage to find the menu of options for companies.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4>Select "Create a Company Page"</h4>
+                    <p>Choose from Company, Showcase Page, or Educational Institution based on your organization type.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4>Enter your Page details</h4>
+                    <p>Provide your company name, industry, website URL, and other essential business information.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h4>Complete your Page profile</h4>
+                    <p>Upload a logo and cover image, and write a compelling description for a strong first impression.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="section tips-section">
+        <div class="section-container">
+            <h2>Tips and best practices to maximize your impact after you've created your Page.</h2>
+            <div class="tips-tabs">
+                <button class="tab-button active">Complete your Page and grow reach</button>
+                <button class="tab-button">Engage to build your audience</button>
+                <button class="tab-button">Track and measure</button>
+            </div>
+            <div class="tips-content">
+                <div class="tip-item">
+                    <h4>Complete every section</h4>
+                    <p>Pages with complete information get 30% more weekly views than incomplete pages. Add your logo, banner, description, website, and contact info to make your business look professional and credible.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>Reach more people</h4>
+                    <p>Start growing your Page followers by inviting people in your LinkedIn network — customers, partners, advisors, and prospective clients who already know your business.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>Leverage employees</h4>
+                    <p>Ask employees to invite their contacts to follow your Page. When your team invites their own connections, your Page reach grows even faster.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section">
+        <div class="section-container">
+            <h2>FAQs</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: rgba(0,0,0,0.6);">Frequently asked questions</p>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    What are the different types of LinkedIn Pages?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>LinkedIn has a few pages to choose from, depending on your business' goals. Here are a few:</p>
+                    <ul>
+                        <li><strong>Company Pages (free):</strong> Make your business discoverable on LinkedIn and build your presence with this main business Page.</li>
+                        <li><strong>Showcase Pages (free):</strong> Extend your Page to spotlight individual brands, business units, or organization initiatives.</li>
+                        <li><strong>Service Pages (free):</strong> Make your services discoverable to LinkedIn members.</li>
+                        <li><strong>Product Pages (free):</strong> Highlight your products to LinkedIn members.</li>
+                        <li><strong>Career Pages (paid):</strong> Help people learn about your culture and your organization to attract talent.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What are the benefits of having a LinkedIn Company Page?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Company Pages help members find, learn about, and connect with your business. Other benefits: establish credibility, reach over 1 billion professionals worldwide, showcase your products and services, recruit top talent, and find qualified prospects for your business.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How do I post content on a LinkedIn Company Page
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Once your Company Page is created, click the "Create a post" button to share updates, articles, images, and videos. You can schedule posts, tag other companies, and add hashtags to increase visibility.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How do LinkedIn Ads connect to a LinkedIn Company Page?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>LinkedIn Ads link back to your Company Page, helping build followers and credibility while driving traffic to your website or landing pages.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How do small businesses benefit from a LinkedIn Company Page?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Small businesses can make their business discoverable, establish thought leadership, grow their audience, and engage with potential clients and prospects and industry peers — at no cost.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What are best practices for managing a LinkedIn Company Page?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Post regularly, engage with your audience, use high-quality visuals and videos, complete all profile sections, encourage employee advocacy, and analyze your performance metrics to optimize your strategy.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I showcase products on a LinkedIn Company Page?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, you can highlight products and services through posts, create dedicated Showcase Pages for specific offerings, and use your Page's "Products" section to feature your key solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="section-container">
+            <h2>Try a Premium Company Page to help your Page stand out and convert more LinkedIn members into clients for your business.</h2>
+            <p>Pages with Premium get 7.5 times more Page engagement on average*</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-white">Get a free Premium trial</a>
+                <a href="#" class="btn-outline">Create a free Page</a>
+            </div>
+            <p style="font-size: 12px; margin-top: 24px; opacity: 0.8;">*Source: LinkedIn data (April 2025)</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Hire</h4>
+                    <ul>
+                        <li><a href="#">Recruiter</a></li>
+                        <li><a href="#">Recruiter Lite</a></li>
+                        <li><a href="#">Referrals</a></li>
+                        <li><a href="#">Job Slots</a></li>
+                        <li><a href="#">Job Posts</a></li>
+                        <li><a href="#">Career Pages</a></li>
+                        <li><a href="#">Work With Us Ads</a></li>
+                    </ul>
+                    <a href="#" style="margin-top: 16px; color: #0a66c2;">Talent Blog</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Market</h4>
+                    <ul>
+                        <li><a href="#">Sponsored Content</a></li>
+                        <li><a href="#">Message Ads</a></li>
+                        <li><a href="#">Dynamic Ads</a></li>
+                        <li><a href="#">Text Ads</a></li>
+                    </ul>
+                    <a href="#" style="margin-top: 16px; color: #0a66c2;">Marketing Blog</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Sell</h4>
+                    <ul>
+                        <li><a href="#">Sales Navigator</a></li>
+                    </ul>
+                    <a href="#" style="margin-top: 16px; color: #0a66c2;">Sales Blog</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Learn</h4>
+                    <ul>
+                        <li><a href="#">For businesses</a></li>
+                        <li><a href="#">For higher education</a></li>
+                        <li><a href="#">For government agencies</a></li>
+                        <li><a href="#">For libraries</a></li>
+                        <li><a href="#">See all products</a></li>
+                    </ul>
+                    <a href="#" style="margin-top: 16px; color: #0a66c2;">Learning Blog</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 16px;">
+                    <a href="#">About</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Your California Privacy Choices</a>
+                    <a href="#">User Agreement</a>
+                    <a href="#">Accessibility</a>
+                    <a href="#">Sitemap</a>
+                </div>
+                <p>© LinkedIn Corporation 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        const tabButtons = document.querySelectorAll('.tab-button');
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            });
+        });
+
+        // FAQ toggle
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('span');
+                
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.textContent = '+';
+                } else {
+                    answer.style.display = 'block';
+                    icon.textContent = '−';
+                }
+            });
+        });
+
+        // Initially hide all answers
+        document.querySelectorAll('.faq-answer').forEach(answer => {
+            answer.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
